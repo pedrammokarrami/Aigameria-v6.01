@@ -1,0 +1,994 @@
+PETROS — COMPLETE UI/UX, 3D ENVIRONMENT & INTERACTION IMPLEMENTATION
+
+Master Development Brief for Google Antigravity
+
+You are working on Petros, an AI-powered autonomous startup-building platform.
+
+Your task is to develop and finalize the visual experience, UI/UX, 3D environments, interaction system, and user journey of Petros.
+
+This is not a conventional SaaS dashboard, chatbot, or static website.
+
+Petros must feel like a living, realistic, interactive 3D world where users enter their own startup environment and work with a team of AI agents represented as human-like workers.
+
+The current backend is already substantially developed. Do not rebuild existing backend functionality unnecessarily. Your priority is to inspect the existing project, understand its architecture, reuse existing implementations, connect the frontend to existing backend capabilities, and complete the UI/UX.
+
+The target is a polished, production-quality release, not another unfinished prototype.
+
+⸻
+
+1. FIRST: AUDIT THE EXISTING PROJECT
+
+Before writing or modifying code:
+
+1. Inspect the complete existing repository.
+2. Understand the current frontend architecture, backend APIs, components, Three.js implementation, agent system, existing 3D assets, and current UI.
+3. Identify what already works.
+4. Identify incomplete components and visual problems.
+5. Inspect existing GitHub-based frameworks, SDKs, libraries, and assets already available in the project.
+6. Reuse working implementations instead of unnecessarily rebuilding them.
+7. Do not delete working features or replace existing architecture without a clear technical reason.
+
+Create an implementation plan based on the actual repository.
+
+Preserve existing functionality, routes, API contracts, and backend integrations.
+
+Do not create duplicate systems.
+
+If an existing component is partially implemented, improve it rather than creating a second competing component.
+
+⸻
+
+2. PETROS PRODUCT IDENTITY
+
+Petros is a free-to-use AI startup-building ecosystem.
+
+A user should be able to enter Petros, describe an idea, select a startup category, and work with a coordinated team of AI agents to build that business.
+
+Petros is not simply an AI assistant.
+
+It is an environment where:
+
+* AI agents perform specialized tasks.
+* A lead agent communicates with the user.
+* Other agents work in the background.
+* The user can inspect individual agents.
+* Projects have visible progress and deliverables.
+* Users can interact through text and voice.
+* Startup finances and wallet activity are accessible through a dedicated environment.
+
+The visual identity must communicate intelligence, realism, professionalism, and technological sophistication.
+
+Design language
+
+Use:
+
+* Premium Liquid Glass interfaces.
+* Transparent glass surfaces.
+* Subtle blue lighting.
+* Blue holographic particles and dots.
+* Realistic architectural environments.
+* High-quality human-like 3D characters.
+* Carefully controlled reflections.
+* Natural lighting.
+* Clean typography.
+* Minimal visual clutter.
+
+Avoid:
+
+* Generic SaaS dashboards.
+* Excessive cards and panels.
+* Cheap-looking cartoon characters.
+* Cyberpunk Night City aesthetics.
+* Excessive neon.
+* Unnecessary animations.
+* Static template-based layouts.
+* Overcomplicated navigation.
+
+The result should feel like a premium, realistic digital world.
+
+⸻
+
+3. STARTUP CATEGORY SELECTION
+
+Create a visually impressive startup category selection experience.
+
+There must initially be 12 main categories:
+
+1. Software & Technology
+2. Medical & Healthcare
+3. Industrial & Manufacturing
+4. Entertainment & Media
+5. Science & Biotechnology
+6. Agriculture & Food
+7. Energy & Environment
+8. Finance & Blockchain
+9. Construction & Engineering
+10. Commerce & Logistics
+11. Education & Training
+12. AI & Robotics
+
+Each category must have:
+
+* A distinctive visual identity.
+* A suitable icon or visual representation.
+* Its own 3D environment.
+* A specialized lead agent.
+* Appropriate supporting agents.
+* Domain-specific workstations and objects.
+
+Do not create twelve visually identical rooms with different labels.
+
+Each room must genuinely represent its industry.
+
+The category selection interface should be premium, intuitive, and visually integrated into the Petros world.
+
+⸻
+
+4. DOWNLOADABLE 3D ENVIRONMENTS
+
+This is an important architectural requirement.
+
+Each startup environment must be packaged separately.
+
+Do not download all twelve environments during initial installation.
+
+The process must work as follows:
+
+1. User selects a startup category.
+2. Petros checks whether that environment is already cached locally.
+3. If the environment is not cached, download only that environment’s package.
+4. Download its required 3D models, textures, objects, characters, and related assets.
+5. Cache the downloaded files locally.
+6. Verify the package before marking it as ready.
+7. Enter the completed environment.
+8. On future visits, load the cached environment directly.
+
+Use an efficient asset-management architecture.
+
+Requirements:
+
+* Avoid downloading the same asset repeatedly.
+* Support incremental updates.
+* Keep package versions.
+* Handle interrupted downloads.
+* Provide download progress.
+* Detect missing or corrupted assets.
+* Support asset cleanup where appropriate.
+* Avoid loading unnecessary objects into memory.
+
+Use existing suitable libraries and formats wherever possible.
+
+Prefer optimized GLB/GLTF assets and compressed textures.
+
+Consider lazy loading and level-of-detail techniques.
+
+Do not sacrifice visual quality, but optimize for iPhone, Windows, and macOS.
+
+⸻
+
+5. HOLOGRAPHIC ENVIRONMENT CONSTRUCTION
+
+Do not use a conventional loading spinner or generic progress bar as the main download experience.
+
+When an environment is downloaded for the first time, display a short holographic construction effect.
+
+The user should see an approximate holographic representation of the selected room.
+
+Visual sequence:
+
+1. The approximate room structure appears.
+2. Blue holographic dots begin forming the room.
+3. Blue lines and particles reveal its walls, floor, furniture, and workstations.
+4. Objects gradually become visible as the relevant assets are downloaded.
+5. The room becomes progressively more complete.
+6. Once the environment is ready, the holographic effect disappears.
+7. The fully rendered real environment appears.
+
+The visual effect must be lightweight.
+
+IMPORTANT:
+This is a download transition, not a long cinematic experience.
+
+Use existing Three.js capabilities, shaders, particles, and suitable ready-made implementations.
+
+Do not spend excessive development time creating a complicated custom holographic engine.
+
+Use a convincing approximation.
+
+The holographic construction screen must disappear permanently for that environment after its first successful download.
+
+On subsequent visits, load the cached room directly.
+
+⸻
+
+6. THE 3D ENVIRONMENT SYSTEM
+
+Use the existing Three.js architecture wherever possible.
+
+The environments should be realistic, spacious, and professionally designed.
+
+Each environment must contain:
+
+* A dedicated entrance or arrival area.
+* A lead-agent position.
+* Multiple agent workstations.
+* Appropriate furniture and equipment.
+* Domain-specific objects.
+* Ambient lighting.
+* Natural spatial depth.
+* Enough room for camera movement.
+* Appropriate separation between workers.
+
+The room should feel like a real working environment, not a collection of floating UI panels.
+
+Important: Build the first complete reference environment
+
+The first reference environment is:
+
+Software & Technology — Research and Development Laboratory
+
+This room should establish the quality standard for the other eleven environments.
+
+Software laboratory design
+
+Create a realistic modern technology research laboratory.
+
+Visual references:
+
+* Premium technology company R&D facilities.
+* Modern innovation laboratories.
+* Professional software development environments.
+* Contemporary glass architecture.
+* High-end collaborative workspaces.
+
+The room should include:
+
+1. A central arrival area.
+2. A lead-agent workstation near the entrance.
+3. Several separated development workstations.
+4. Large computer monitors.
+5. A software architecture visualization area.
+6. A research workstation.
+7. A testing and quality-assurance area.
+8. A project information display.
+9. Comfortable distances between characters and furniture.
+10. Realistic lighting and materials.
+
+Use subtle blue holographic elements to display relevant project information.
+
+Do not make the entire room holographic.
+
+The actual architecture and furniture should look realistic.
+
+The blue holographic effects should be secondary visual enhancements.
+
+⸻
+
+7. ALL TWELVE ENVIRONMENTS
+
+Design a unique environment for every category.
+
+Use the following creative direction as the starting point.
+
+1. Software & Technology
+
+Modern technology R&D laboratory, developer workstations, software architecture displays, testing stations, research area.
+
+2. Medical & Healthcare
+
+Modern medical research and healthcare laboratory, clinical workstations, medical equipment, research areas, and a professional doctor-like lead agent.
+
+3. Industrial & Manufacturing
+
+Modern industrial production facility, engineering stations, robotic manufacturing equipment, industrial design workstations, and production areas.
+
+4. Entertainment & Media
+
+Creative production studio, content creation workstations, video production equipment, game development stations, and media design areas.
+
+5. Science & Biotechnology
+
+Advanced research laboratory, scientific workstations, microscopes, laboratory equipment, and biotechnology research areas.
+
+6. Agriculture & Food
+
+Smart agriculture research environment, greenhouse elements, food development workstations, agricultural technology, and production planning areas.
+
+7. Energy & Environment
+
+Energy research center, environmental monitoring equipment, renewable energy models, and engineering workstations.
+
+8. Finance & Blockchain
+
+Modern financial technology office, analytical workstations, blockchain visualization, financial research stations, and secure information displays.
+
+9. Construction & Engineering
+
+Architectural engineering studio, building models, construction planning displays, CAD workstations, and engineering stations.
+
+10. Commerce & Logistics
+
+Modern commerce and logistics center, e-commerce workstations, inventory systems, logistics planning displays, and warehouse visualization.
+
+11. Education & Training
+
+Modern learning and research center, educational workstations, learning-content production, training areas, and teaching assistants.
+
+12. AI & Robotics
+
+Robotics research laboratory, humanoid robots, automation equipment, AI development workstations, and robotic testing areas.
+
+These are creative directions, not rigid templates.
+
+You should determine the best architecture, layout, objects, and lighting for each category.
+
+Keep all environments consistent with the overall Petros visual identity.
+
+⸻
+
+8. HUMAN-LIKE AI AGENTS
+
+This is one of the most important features of Petros.
+
+Agents must appear as different human-like characters working in the environment.
+
+Do not represent all agents as identical robots.
+
+Characters should have:
+
+* Different appearances.
+* Different clothing.
+* Different professional identities.
+* Different workstations.
+* Appropriate working postures.
+* Subtle natural movements.
+* Different domain-specific visual identities.
+
+Examples:
+
+Software laboratory:
+
+* Software engineer.
+* Research specialist.
+* UI/UX designer.
+* Backend developer.
+* QA engineer.
+* Security specialist.
+
+Medical environment:
+
+* Doctor-like lead agent.
+* Medical researcher.
+* Laboratory specialist.
+* Healthcare analyst.
+
+Industrial environment:
+
+* Production engineer.
+* Industrial designer.
+* Robotics specialist.
+* Quality-control worker.
+
+Characters must fit the environment.
+
+Use the 3D character models and asset resources that the user provides.
+
+If suitable character assets are already present, reuse them.
+
+If additional assets are needed, identify appropriate ready-made resources rather than building complicated character models from scratch.
+
+Do not invent fake professional credentials for characters in their actual interactions.
+
+⸻
+
+9. LEAD AGENT — THE FOREMAN
+
+Every startup environment must have one primary Lead Agent.
+
+This agent is the user’s main point of communication.
+
+The Lead Agent should:
+
+* Welcome the user.
+* Explain project status.
+* Receive instructions.
+* Coordinate the other agents.
+* Report progress.
+* Explain problems.
+* Ask for missing information.
+* Present completed work.
+* Communicate through text and voice.
+
+The Lead Agent should occupy a visible, central position near the entrance.
+
+When the user enters the room, the Lead Agent should notice the user and turn toward them.
+
+Use natural, subtle movements.
+
+Perfect lip synchronization is not required.
+
+The character should feel alive without excessive animation.
+
+The Lead Agent’s actual responses must come from the existing backend.
+
+Do not create fake AI conversations.
+
+⸻
+
+10. BACKGROUND AGENT WORKFORCE
+
+Other agents must work at different locations throughout the environment.
+
+Their behavior must reflect their actual tasks.
+
+Examples:
+
+* A developer working at a computer.
+* A designer working on a visual project.
+* A researcher examining information.
+* A tester reviewing a result.
+* An industrial engineer working with a production model.
+
+When an agent is assigned a task, the frontend should display its actual activity.
+
+Where supported, show:
+
+* Current task.
+* Task status.
+* Progress.
+* Recent output.
+* Problems or blockers.
+* Completed deliverables.
+
+Do not permanently simulate every agent as working.
+
+The visual state should reflect actual backend status whenever possible.
+
+If no task is assigned, show a natural idle state.
+
+⸻
+
+11. INTERACTIVE 3D CAMERA
+
+The user must be able to move the camera freely.
+
+Implement a professional camera system with:
+
+* Orbit rotation.
+* Pan.
+* Zoom.
+* Smooth movement.
+* Appropriate camera limits.
+* Collision or boundary protection where appropriate.
+* Responsive mouse and touch controls.
+
+IMPORTANT CAMERA REQUIREMENT:
+
+The initial camera must be positioned correctly relative to the room and floor.
+
+Do not place the camera too close to the ground.
+
+Do not position it so high that the room becomes a flat architectural map.
+
+The user must be able to see:
+
+* The lead agent.
+* The working agents.
+* The workstations.
+* The overall room layout.
+
+Choose the optimal default camera distance, height, angle, and field of view for the actual environment.
+
+Automatically adjust camera positioning to different room dimensions.
+
+Support:
+
+* Desktop mouse interaction.
+* iPhone touch gestures.
+* Responsive controls.
+
+⸻
+
+12. CLICKING ON AN AGENT
+
+When the user clicks an individual agent:
+
+1. The camera smoothly focuses on that character.
+2. The character becomes the active selection.
+3. A small transparent Liquid Glass panel appears beside the character.
+4. The panel displays the agent’s identity and current activity.
+5. The agent begins explaining what it is doing.
+6. The user can interact with the agent.
+
+The panel must initially be compact.
+
+The user can expand it to see a larger, more detailed view.
+
+Compact panel
+
+Display:
+
+* Character identity.
+* Professional role.
+* Current task.
+* Current status.
+* Short explanation.
+* Expand option.
+
+Expanded panel
+
+Display:
+
+* Current task details.
+* Work progress.
+* Relevant output.
+* Files or artifacts.
+* Previous activities.
+* Agent conversation.
+* Available actions.
+
+The user should be able to close the panel and return to the full room.
+
+The camera should return smoothly to the previous view.
+
+The agent’s spoken explanation must be based on actual task information from the backend.
+
+Perfect lip sync is unnecessary.
+
+A subtle speaking animation or natural body movement is sufficient.
+
+⸻
+
+13. CHAT AND VOICE INTERFACE
+
+Add a permanent, easily accessible Chat button.
+
+When clicked, it opens a dedicated conversational environment.
+
+The experience should feel similar to a modern voice assistant.
+
+Support:
+
+* Text conversations.
+* Voice input.
+* Voice responses where supported.
+* Conversation history.
+* Contextual project discussions.
+* Interrupting or stopping speech.
+* Returning to the 3D environment without losing context.
+
+The Lead Agent is the primary conversational character.
+
+Use existing voice and chat backend capabilities.
+
+Do not create a separate, disconnected chatbot.
+
+The chat interface must retain the same Liquid Glass design language.
+
+It should be available without permanently covering the 3D environment.
+
+⸻
+
+14. CONFIGURABLE AGENT REPORTING
+
+The user must be able to control how much information the Lead Agent provides.
+
+Create configurable reporting preferences.
+
+Possible settings:
+
+* Final results only.
+* Important milestones.
+* Detailed progress reports.
+* Agent activity notifications.
+* Errors and blockers.
+* Requests requiring user approval.
+* Completion notifications.
+
+These settings should be accessible through a clean settings interface.
+
+Do not force every user to see all background activity.
+
+⸻
+
+15. STARTUP CREATION FLOW
+
+When a user decides to create a startup:
+
+The Lead Agent should guide them through an onboarding conversation.
+
+The onboarding should collect:
+
+1. What do you want to build?
+2. What is the business or product idea?
+3. What is the intended target market?
+4. What is the approximate available budget?
+5. What is the user’s preferred approach?
+6. Is the user aiming for a small experiment or a full-scale startup?
+
+The experience should feel like talking to a startup advisor, not filling out a long form.
+
+The Lead Agent should ask questions naturally.
+
+The backend should supply the responses.
+
+After collecting the required information, Petros prepares the project plan and coordinates the agents.
+
+⸻
+
+16. FINANCIAL SYSTEM AND WALLET
+
+The financial interface is a separate, shared environment.
+
+It must be accessible across all startup projects.
+
+The user should not need a separate financial room for each startup.
+
+Wallet placement
+
+Display a compact wallet component in the upper-left area of the main interface.
+
+Initially show:
+
+* Connected wallet address.
+* Edit option.
+* Remove option.
+
+Do not unnecessarily display financial information across every screen.
+
+When the user clicks the wallet component, open the financial environment.
+
+Financial room
+
+Create a dedicated, realistic financial office.
+
+It should contain a permanent accountant character who manages the presentation of financial information across all startup projects.
+
+The accountant should be visually distinct from the startup Lead Agents.
+
+The financial room should display:
+
+* Wallet address.
+* Current balance.
+* Available funds.
+* Incoming transactions.
+* Outgoing transactions.
+* Transaction history.
+* Startup-related expenses.
+* Project income.
+* Financial activity over time.
+
+The history must begin from the date the wallet was connected.
+
+Use actual blockchain or backend transaction information.
+
+Do not invent transactions or balances.
+
+Wallet security
+
+The user must retain control over their wallet.
+
+Never request or store seed phrases or private keys.
+
+Do not initiate transfers without explicit user authorization.
+
+Display funding instructions and transaction details clearly.
+
+The user should be able to understand where money is going and where revenue is received.
+
+Financial activity should be attributable to the correct wallet and project.
+
+⸻
+
+17. FREE-FIRST EXECUTION EXPERIENCE
+
+Petros is free to use.
+
+The interface must support a free-first execution model.
+
+When a user requests a task, the backend may identify suitable free tools, open-source agents, and available free models.
+
+If a tool requires:
+
+* Account login.
+* API key.
+* External authorization.
+* Payment.
+* Premium subscription.
+
+The user should be informed through the Lead Agent.
+
+For paid tools, present:
+
+* Tool name.
+* Why it is recommended.
+* What benefit it provides.
+* Expected cost, if known.
+* Available free alternatives.
+
+The user must explicitly authorize paid services.
+
+Do not implement payment or tool-installation logic inside the UI if it already belongs to the existing backend.
+
+The frontend should present the actual backend decisions clearly.
+
+⸻
+
+18. LIQUID GLASS UI COMPONENTS
+
+Every UI component must follow a consistent design system.
+
+This includes:
+
+* Buttons.
+* Navigation.
+* Chat windows.
+* Wallet panel.
+* Agent panels.
+* Notifications.
+* Dialogs.
+* Settings.
+* Progress indicators.
+* Tool approval interfaces.
+
+Use:
+
+* Transparent surfaces.
+* Subtle background blur.
+* Fine borders.
+* Natural reflections.
+* Controlled shadows.
+* Smooth transitions.
+* Carefully selected typography.
+* Consistent spacing.
+
+Buttons should feel premium and tactile.
+
+Do not cover the 3D world with oversized panels.
+
+The interface should complement the environment rather than dominate it.
+
+The visual design should work on:
+
+* iPhone.
+* Desktop Windows.
+* macOS.
+
+Make responsive behavior a fundamental part of the design.
+
+⸻
+
+19. NAVIGATION AND INFORMATION ARCHITECTURE
+
+The main navigation should be minimal.
+
+The user must be able to access:
+
+* Startup category selection.
+* Current startup environment.
+* Chat and voice.
+* Agent activities.
+* Project tasks.
+* Files and deliverables.
+* Financial room.
+* Settings.
+
+Marketplace, storefronts, token settings, and other platform features should be accessible through a clean menu-based experience rather than cluttering the 3D environment.
+
+The token settings must be accessible from a dedicated button and presented in an organized menu.
+
+Do not introduce unnecessary permanent navigation panels.
+
+⸻
+
+20. PERFORMANCE AND TECHNICAL REQUIREMENTS
+
+This is extremely important.
+
+Petros must work smoothly.
+
+Avoid:
+
+* Excessive Three.js objects.
+* Unnecessary real-time rendering.
+* Oversized textures.
+* Unoptimized character models.
+* Excessive DOM overlays.
+* Unnecessary React re-renders.
+* Loading every environment at once.
+* Repeated asset downloads.
+* Memory leaks.
+* Heavy animations that reduce frame rates.
+
+Use appropriate:
+
+* GLTF/GLB optimization.
+* Texture compression.
+* Instancing.
+* Lazy loading.
+* Level of detail.
+* Frustum culling.
+* Asset caching.
+* Resource disposal.
+* Efficient React state management.
+
+Maintain a good balance between visual quality and performance.
+
+The user should experience a responsive interface on an iPhone 15 Pro Max and ordinary desktop hardware.
+
+Do not assume that every user has a high-end graphics card.
+
+⸻
+
+21. IMPLEMENTATION STRATEGY
+
+Do not attempt to build every environment and every character from scratch.
+
+Use the most efficient development approach.
+
+Priority order:
+
+1. Inspect existing implementations.
+2. Reuse working Three.js components.
+3. Identify suitable ready-made 3D environment assets.
+4. Identify suitable human character assets.
+5. Reuse available animations.
+6. Integrate existing backend APIs.
+7. Implement missing interactions.
+8. Optimize the rendering pipeline.
+9. Polish the visual design.
+
+The user may provide additional downloaded character models, room models, and other assets.
+
+Design the asset-loading architecture so that these can be added without rewriting the environment system.
+
+Use reusable components and data-driven room configurations.
+
+Each room should be configurable through its own environment definition.
+
+Avoid duplicating entire codebases for twelve rooms.
+
+⸻
+
+22. REQUIRED DELIVERABLES
+
+Complete the following:
+
+A. Project audit
+
+Document:
+
+* Existing working components.
+* Missing components.
+* Current technical architecture.
+* Reusable assets.
+* Backend integrations.
+* Performance problems.
+
+B. UI/UX system
+
+Implement:
+
+* Startup category selection.
+* Wallet display.
+* Main navigation.
+* Chat interface.
+* Voice interface.
+* Agent interaction panels.
+* Reporting settings.
+* Financial room entry.
+
+C. 3D environment framework
+
+Implement:
+
+* Reusable room loader.
+* Downloadable room packages.
+* Local caching.
+* Holographic first-download transition.
+* Camera controls.
+* Character selection.
+* Agent interaction panels.
+
+D. Software R&D laboratory
+
+Build this as the first complete reference environment.
+
+E. Other eleven environments
+
+Create their configurations and visual structures using the same environment framework.
+
+F. Backend integration
+
+Connect the interface to existing endpoints and real backend data.
+
+Do not use fake hardcoded data to pretend that a feature is functional.
+
+Where a backend capability is not yet available, create a clear integration boundary and report it.
+
+G. Testing
+
+Verify:
+
+* Startup selection.
+* Environment downloading.
+* Local caching.
+* Reopening cached rooms.
+* Camera movement.
+* Agent selection.
+* Agent activity panels.
+* Chat and voice.
+* Wallet display and editing.
+* Financial history.
+* Responsive mobile layout.
+* Performance.
+
+⸻
+
+23. FINAL QUALITY REQUIREMENTS
+
+Do not consider the work finished simply because the application compiles.
+
+The final result must be visually convincing and functionally integrated.
+
+Check the actual running application.
+
+Use browser testing and screenshots where available.
+
+Inspect the interface at:
+
+* 1920×1080 desktop.
+* 1440×900 desktop.
+* iPhone-sized mobile viewport.
+
+Pay attention to:
+
+* Camera positioning.
+* Character scale.
+* Room proportions.
+* Lighting.
+* Glass materials.
+* Panel placement.
+* Touch interaction.
+* Readability.
+* Loading experience.
+
+Fix visual problems rather than simply documenting them.
+
+Do not leave major UI elements as empty placeholders.
+
+Do not break existing backend services.
+
+Use incremental changes and create backups before risky modifications.
+
+Keep the project runnable after each major implementation stage.
+
+⸻
+
+24. HOW TO WORK
+
+Work autonomously as a senior product designer, 3D frontend engineer, and UI/UX architect.
+
+Do not ask the user to make technical decisions that can be made professionally through engineering judgment.
+
+The user has already defined the product vision and interaction requirements.
+
+You should make the detailed architectural, visual, and implementation decisions.
+
+When there are multiple possible implementations, select the most reliable, efficient, maintainable, and visually impressive option.
+
+Prefer existing proven GitHub projects, frameworks, components, and assets when they genuinely improve the result.
+
+Do not spend time reinventing existing technology.
+
+Do not replace the existing backend.
+
+Do not unnecessarily change working project architecture.
+
+Do not stop after producing a storyboard or a static mockup.
+
+The objective is to turn the existing Petros project into a coherent, polished, interactive product.
+
+Most importantly: Petros must feel like entering a real startup world, meeting an AI team, watching its members work, talking to the team leader, and seeing the actual progress of a business being built.
+
+That is the experience we are building.

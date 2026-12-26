@@ -1,0 +1,314 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", "Vazirmatn", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-hud: "Chakra Petch", "Plus Jakarta Sans", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --glass-bg: rgba(11, 18, 28, 0.56);
+    --glass-bg-hover: rgba(16, 26, 40, 0.72);
+    --glass-border: rgba(145, 224, 255, 0.24);
+    --glass-border-highlight: rgba(125, 236, 255, 0.54);
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-hud-display {
+  font-family: var(--font-hud);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chamfered Sci-Fi Liquid Glass Surface (GIF Reference Architecture) */
+.hud-chamfer-clip {
+  clip-path: polygon(
+    14px 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0 calc(100% - 14px),
+    0 14px
+  );
+}
+
+.hud-chamfer-pill-clip {
+  clip-path: polygon(
+    16px 0,
+    calc(100% - 16px) 0,
+    100% 50%,
+    calc(100% - 16px) 100%,
+    16px 100%,
+    0 50%
+  );
+}
+
+.hud-octagon-clip {
+  clip-path: polygon(
+    9px 0,
+    calc(100% - 9px) 0,
+    100% 9px,
+    100% calc(100% - 9px),
+    calc(100% - 9px) 100%,
+    9px 100%,
+    0 calc(100% - 9px),
+    0 9px
+  );
+}
+
+.liquid-glass-surface {
+  position: relative;
+  background:
+    linear-gradient(
+      152deg,
+      rgba(165, 224, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0.025) 36%,
+      rgba(7, 13, 22, 0.78) 100%
+    ),
+    var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(170%) brightness(1.04);
+  -webkit-backdrop-filter: blur(22px) saturate(170%) brightness(1.04);
+  box-shadow:
+    0 22px 46px -14px rgba(0, 0, 0, 0.8),
+    0 8px 18px -6px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 0 rgba(190, 238, 255, 0.34),
+    inset 0 -1px 0 0 rgba(86, 204, 242, 0.14),
+    inset 0 0 28px rgba(56, 189, 248, 0.05);
+  transition:
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 220ms ease;
+}
+
+.liquid-glass-surface:hover {
+  box-shadow:
+    0 28px 58px -14px rgba(0, 0, 0, 0.88),
+    0 0 24px -4px rgba(56, 210, 255, 0.22),
+    inset 0 1px 0 0 rgba(215, 248, 255, 0.5),
+    inset 0 -1px 0 0 rgba(86, 204, 242, 0.28),
+    inset 0 0 36px rgba(56, 210, 255, 0.09);
+}
+
+.liquid-glass-locked {
+  position: relative;
+  background:
+    linear-gradient(
+      152deg,
+      rgba(130, 175, 215, 0.07) 0%,
+      rgba(10, 15, 26, 0.82) 100%
+    );
+  backdrop-filter: blur(18px) saturate(125%) brightness(0.92);
+  -webkit-backdrop-filter: blur(18px) saturate(125%) brightness(0.92);
+  box-shadow:
+    0 16px 32px -12px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 0 rgba(165, 215, 255, 0.2),
+    inset 0 0 22px rgba(4, 9, 18, 0.55);
+}
+
+.liquid-glass-sheen {
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 20%),
+    rgba(165, 243, 255, 0.18),
+    rgba(56, 189, 248, 0.05) 42%,
+    transparent 74%
+  );
+}
+
+.liquid-glass-bar {
+  background: linear-gradient(
+    180deg,
+    rgba(14, 23, 36, 0.82) 0%,
+    rgba(8, 13, 22, 0.9) 100%
+  );
+  backdrop-filter: blur(26px) saturate(175%);
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  border: 1px solid rgba(145, 224, 255, 0.22);
+  box-shadow:
+    0 16px 40px -12px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 0 rgba(205, 245, 255, 0.24);
+}
+
+.ue5-depth-vignette {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 8%, rgba(56, 189, 248, 0.12) 0%, transparent 62%),
+    radial-gradient(ellipse 65% 45% at 50% 96%, rgba(14, 165, 233, 0.1) 0%, transparent 58%),
+    linear-gradient(180deg, rgba(4, 8, 14, 0.55) 0%, rgba(5, 9, 16, 0.45) 45%, rgba(4, 7, 12, 0.88) 100%);
+}
+
+/* GIF Choreography Keyframes */
+@keyframes hudLaserSweep {
+  0% {
+    transform: translateX(-110%) skewX(-24deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(240%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes chevronFlowLeft {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateX(2px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-3px);
+  }
+}
+
+@keyframes chevronFlowRight {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateX(-2px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+}
+
+@keyframes arenaClashFlash {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) rotate(-18deg);
+  }
+  32% {
+    opacity: 1;
+    transform: scale(1.22) rotate(0deg);
+  }
+  65% {
+    opacity: 0.72;
+    transform: scale(1.06) rotate(8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.38) rotate(16deg);
+  }
+}
+
+@keyframes portalPulseSpin {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    opacity: 0.75;
+  }
+}
+
+@keyframes orbitalSpinReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-hud-laser {
+  animation: hudLaserSweep 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+}
+
+.animate-chevron-left {
+  animation: chevronFlowLeft 1.6s ease-in-out infinite;
+}
+
+.animate-chevron-right {
+  animation: chevronFlowRight 1.6s ease-in-out infinite;
+}
+
+.animate-arena-clash {
+  animation: arenaClashFlash 1.15s cubic-bezier(0.16, 1, 0.3, 1) 1.18s both;
+}
+
+.animate-portal-spin {
+  animation: portalPulseSpin 14s linear infinite;
+}
+
+.animate-orbital-reverse {
+  animation: orbitalSpinReverse 22s linear infinite;
+}
+
+/* Reduced motion & accessibility compliance */
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass-surface,
+  .liquid-glass-locked,
+  .liquid-glass-sheen,
+  .animate-hud-laser,
+  .animate-chevron-left,
+  .animate-chevron-right,
+  .animate-arena-clash,
+  .animate-portal-spin,
+  .animate-orbital-reverse {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.reduced-motion .liquid-glass-surface,
+.reduced-motion .liquid-glass-locked,
+.reduced-motion .liquid-glass-sheen,
+.reduced-motion .animate-hud-laser,
+.reduced-motion .animate-chevron-left,
+.reduced-motion .animate-chevron-right,
+.reduced-motion .animate-arena-clash,
+.reduced-motion .animate-portal-spin,
+.reduced-motion .animate-orbital-reverse {
+  transition: none !important;
+  animation: none !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(125, 211, 252, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(125, 211, 252, 0.45);
+}
